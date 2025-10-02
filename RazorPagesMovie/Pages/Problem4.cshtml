@@ -1,0 +1,51 @@
+@page
+@model Timpug.MyFirstWeb.Pages.Problem4Model
+@{
+    ViewData["Title"] = "Problem 4";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- Calculator Card -->
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0">Simple Interest Calculator</h4>
+                </div>
+                <div class="card-body">
+
+                    <!-- Calculator Form -->
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Principal</label>
+                            <input asp-for="Principal" type="number" class="form-control" placeholder="Enter amount" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Rate (%)</label>
+                            <input asp-for="Rate" type="number" step="0.01" class="form-control" placeholder="Enter rate" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Time (years)</label>
+                            <input asp-for="Time" type="number" class="form-control" placeholder="Enter time" required />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Calculate</button>
+                        </div>
+                    </form>
+
+                    <!-- Result -->
+                    @if (Model.SimpleInterest.HasValue)
+                    {
+                        <div class="alert alert-success text-center mt-4">
+                            <h5 class="mb-2">✅ Calculated Simple Interest</h5>
+                            <p class="display-6 fw-bold text-success">@Model.SimpleInterest</p>
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
